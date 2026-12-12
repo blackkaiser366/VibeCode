@@ -1,30 +1,19 @@
 class Solution {
 public:
     int maxSubArray(vector<int>& nums) {
-        int ansst = -1;
-        int ansend = -1;
         int n = nums.size();
-        long long sum = 0;
-        int start = 0;
         int maxi = INT_MIN;
+        int sum = 0;
         for(int i = 0;i<n;i++){
-            if(sum == 0){
-               start = i;
-            }
-            sum += nums[i];
-            if(sum>maxi){
-                maxi = sum;
-                ansend = i;
-                ansst = start;
-            }
+            sum+=nums[i];
+            maxi = max(sum,maxi);
             if(sum<0){
-                sum = 0;
+                sum=0;
             }
+
         }
+        
         return maxi;
-        for(int i = ansst;i<=ansend;i++){
-            cout << nums[i];
-        }
         
     }
 };
