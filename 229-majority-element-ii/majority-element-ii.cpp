@@ -2,8 +2,8 @@ class Solution {
 public:
     vector<int> majorityElement(vector<int>& nums) {
         int n = nums.size();
-        int el1 = 0;
-        int el2 = 0;
+        int el1=INT_MIN;
+        int el2=INT_MAX;
         int cnt1 =0;
         int cnt2 = 0;
         for(int i = 0;i<n;i++){
@@ -41,7 +41,7 @@ public:
         if(cnt3>(n/3)){
             ans.push_back(el1);
         }
-        if(cnt4>(n/3)&& el2!=el1){
+        if(cnt4>(n/3)){
             ans.push_back(el2);
         }
          sort(ans.begin(), ans.end());
