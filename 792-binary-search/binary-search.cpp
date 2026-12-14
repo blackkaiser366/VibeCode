@@ -1,22 +1,23 @@
 class Solution {
 public:
-    int search(vector<int>& nums, int tar) {
-        int low = 0;
+    int search(vector<int>& nums, int target) {
+        
         int n = nums.size();
+        int low = 0;
         int high = n-1;
+        int mid;
         while(low<=high){
             int mid = (low+high)/2;
-            if(tar==nums[mid]){
+            if(nums[mid]==target){
                 return mid;
             }
-            if(tar<nums[mid]){
-                high = mid-1;
-            }
-            if(tar>=nums[mid]){
+            if(nums[mid]<target){
                 low = mid+1;
+            }
+            else{
+                high=mid-1;
             }
         }
         return -1;
-        
     }
 };
