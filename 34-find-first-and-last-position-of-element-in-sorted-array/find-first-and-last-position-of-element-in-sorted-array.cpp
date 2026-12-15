@@ -36,10 +36,8 @@ public:
         if(lb == n || nums[lb]!=target)
             return {-1,-1};
 
-        if(ub == n)
-             ub = n-1;
-        else
-            ub--;
+        
+        ub--;
 
         
         return {lb,ub};
